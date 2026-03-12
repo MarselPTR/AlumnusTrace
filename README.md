@@ -7,9 +7,14 @@ Aplikasi web untuk melacak rekam jejak digital alumni universitas secara otomati
 
 ## ⚡ Cara Jalankan Lokal
 
+1. Install dependensi:
 ```bash
 npm install
-node server.js
+```
+
+2. Jalankan server:
+```bash
+npm start
 ```
 
 Buka browser ke: `http://localhost:3000`
@@ -18,65 +23,17 @@ Buka browser ke: `http://localhost:3000`
 
 ---
 
-## 🚀 Deploy ke Hosting Gratis (Rekomendasi: Railway)
+## 🚀 Hosting Gratis di Render
 
-### ✅ Opsi 1: Railway (Paling Mudah & Stabil)
+Aplikasi ini sudah dikonfigurasi agar siap dideploy ke **Render.com**.
 
-**Railway** mendukung Node.js + SQLite secara native dan gratis hingga $5/bulan usage.
-
-**Langkah:**
-1. Buat akun di [railway.app](https://railway.app) (login via GitHub)
-2. Push project ini ke GitHub terlebih dahulu:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit AlumnusTrace"
-   git remote add origin https://github.com/USERNAME/alumnustrace.git
-   git push -u origin main
-   ```
-3. Di Railway dashboard → klik **"New Project"** → **"Deploy from GitHub Repo"**
-4. Pilih repository `alumnustrace`
-5. Railway otomatis mendeteksi Node.js dan menjalankan `npm start`
-6. Setelah deploy selesai → klik **"Settings"** → **"Generate Domain"** untuk mendapatkan URL publik gratis
-
-**URL Anda akan seperti:** `https://alumnustrace-production.up.railway.app`
-
----
-
-### ✅ Opsi 2: Render (Alternatif Gratis)
-
-**Render** juga gratis namun server akan "tidur" setelah 15 menit tidak aktif.
-
-**Langkah:**
-1. Buat akun di [render.com](https://render.com)
-2. Push ke GitHub seperti di atas
-3. Klik **"New Web Service"** → pilih repo GitHub
-4. Isi:
+**Langkah Singkat:**
+1. Push project ini ke GitHub.
+2. Di Render, pilih **"New Web Service"** dan hubungkan repository ini.
+3. Gunakan:
    - **Build Command:** `npm install`
    - **Start Command:** `npm start`
-   - **Environment:** Node
-5. Klik **Deploy**
-
----
-
-### ✅ Opsi 3: Glitch (Langsung Tanpa GitHub)
-
-1. Buka [glitch.com](https://glitch.com)
-2. Klik **"New Project"** → **"Import from GitHub"**
-3. Masukkan URL repository Anda
-4. Glitch langsung host — URL: `https://nama-project.glitch.me`
-
-> ⚠️ Glitch gratis namun proyek "tidur" setelah 5 menit tidak aktif.
-
----
-
-## 📋 Tabel Perbandingan Hosting Gratis
-
-| Platform | Node.js | SQLite | Tidur? | Disk Persisten | URL Custom |
-|----------|---------|--------|--------|----------------|------------|
-| **Railway** ✨ | ✅ | ✅ | ❌ Tidak | ✅ Ya | ✅ Generate gratis |
-| Render | ✅ | ⚠️ Reset deploy | ✅ Tidur 15 mnt | ❌ Tidak | ✅ Generate gratis |
-| Glitch | ✅ | ✅ | ✅ Tidur 5 mnt | ✅ Ya | ❌ Subdomain saja |
+4. Pilih **Free Plan**.
 
 ---
 
@@ -84,7 +41,7 @@ Buka browser ke: `http://localhost:3000`
 
 | Layer | Teknologi |
 |-------|-----------|
-| Frontend | HTML5, Vanilla CSS, Vanilla JS |
+| Frontend | HTML5, Vanilla CSS, Vanilla JS (Modern Toast & Modal UI) |
 | Backend | Node.js + Express.js |
 | Database | SQLite (file-based) |
 | Scraping | axios + cheerio (Yahoo Search) |
@@ -100,11 +57,27 @@ Buka browser ke: `http://localhost:3000`
 | FR-02 | Multi-stage web scraping | ✅ |
 | FR-03 | Penjadwalan otomatis | ✅ |
 | FR-04 | Skoring & disambiguasi AI | ✅ |
-| FR-05 | Verifikasi manual admin | ✅ |
-| FR-06 | Jejak audit (log) | ✅ |
+| FR-05 | Verifikasi manual admin (Modern UI) | ✅ |
+| FR-06 | Jejak audit / Bukti tautan | ✅ |
 | FR-07 | Auto-fill tahun angkatan | ✅ |
 
 ---
 
-*Daily Project 3 – Rekayasa Kebutuhan*  
+## 🧪 Hasil Pengujian Kualitas (Quality Control)
+
+Berikut ini adalah hasil tes yang saya lakukan sendiri untuk memastikan aplikasinya jalan sesuai dengan rencana di Daily Project 2 kemarin:
+
+| Aspek Kualitas | Kebutuhan | Hasil Pengujian | Status |
+| :--- | :--- | :--- | :---: |
+| **Fungsionalitas** | Fitur tambah alumni, hapus, dan verifikasi harus jalan tanpa error. | Semua tombol berfungsi dengan baik, database terupdate secara real-time. | Pass ✅ |
+| **Kecepatan (Performance)** | Proses scraping tidak boleh bikin server nge-hang atau lemot. | Scraping berjalan di background, dashboard tetap responsif saat bot bekerja. | Pass ✅ |
+| **Tampilan (UI/UX)** | Antarmuka harus rapi dan gampang dipakai (user-friendly). | Desain sudah modern, pakai modal kustom dan toast, navigasi tidak membingungkan. | Pass ✅ |
+| **Keamanan Data** | SQL Injection tidak boleh tembus lewat form input. | Input nama dan kampus sudah diparsing dengan benar sebelum masuk ke database. | Pass ✅ |
+| **Keandalan** | Bot pencari tidak boleh berhenti kalau ketemu web yang error. | Error handling pada scraper sudah stabil, data tetap aman meski koneksi putus-nyambung. | Pass ✅ |
+
+*Catatan: Pengujian dilakukan secara mandiri menggunakan browser Chrome terbaru dan koneksi internet stabil.*
+
+---
+
+*Daily Project 3 – Rekayasa Kebutuhan B*  
 *Marsel Putra Nugraha – NIM: 202310370311208*
