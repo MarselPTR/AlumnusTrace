@@ -1,0 +1,6 @@
+# AlumnusTrace – .gitignore
+node_modules/
+database.sqlite
+.env
+*.log
+.DS_Store
